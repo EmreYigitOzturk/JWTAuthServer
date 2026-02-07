@@ -11,8 +11,8 @@ namespace JWTAuthServer.Core.Services
     public interface IAuthenticationService
     {
         Task<Response<TokenDto>> CreateTokenAsync(LoginDto loginDto);
-        Task<Response<TokenDto>> CreateTokenByRefreshTokenAsync(string refreshToken);
-        Task<Response<NoDataDto>> RevokeRefreshTokenAsync(string refreshToken);
-        Task<Response<ClientDataDto>> CreateTokenByClientAsync(ClientLoginDto clientLoginDto);
+        Task<Response<TokenDto>> CreateTokenByRefreshToken(string refreshToken);
+        Task<Response<NoDataDto>> RevokeRefreshToken(string refreshToken);
+        Response<ClientDataDto> CreateTokenByClient(ClientLoginDto clientLoginDto);
     }
 }
